@@ -1,0 +1,30 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Node modules
+node_modules/
+node_modules
+# Compiled output
+dist/
+dist-server/
+dist
+
+# Environment Variables
+.env
+.env.test
+.env.development
+.env.production
+.env.local
+
+# Docker and OS
+.DS_Store
+.idea/
+.vscode/
+
+# Project specific
+uploads/
+.data/
+data/
+

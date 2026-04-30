@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: travelcoreos-api
+    ports:
+      - "3000:3000"
+    environment:
+      - MONGODB_URI=mongodb://mongo:27017/travelcoreos
+      - JWT_SECRET=${JWT_SECRET:-travelcoreos-super-secret-change-me}
+      - UPLOAD_PATH=/data/uploads
+      - OPENWEATHER_API_KEY=${OPENWEATHER_API_KEY:-}
+      - EXCHANGE_API_KEY=${EXCHANGE_API_KEY:-}
+      - PORT=3000
+      - FRONTEND_URL=${FRONTEND_URL:-http://localhost:5173}
+    volumes:
+      - ./uploads:/data/uploads
+    depends_on:
+      - mongo
+    restart: unless-stopped
+    networks:
+      - travelcoreos-net
+
+  mongo:
+    image: mongo:7
+    container_name: travelcoreos-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    restart: unless-stopped
+    networks:
+      - travelcoreos-net
+
+networks:
+  travelcoreos-net:
+    driver: bridge
+
+volumes:
+  mongo-data:
+    driver: local
